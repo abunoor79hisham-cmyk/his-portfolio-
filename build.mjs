@@ -21,5 +21,6 @@ if (missing.length) {
   console.log(`missing ids: ${missing.join(',')}`.slice(0, 69));
   process.exit(1);
 }
+writeFileSync('dist/silhouette.webp', Buffer.from(readFileSync('silhouette.b64','utf8').trim(),'base64'));
 copyFileSync('index.html', 'dist/index.html');
 console.log('build complete');
